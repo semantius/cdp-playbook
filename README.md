@@ -1,8 +1,8 @@
 # CDP Playbook
 
 Free Customer Data Platform (CDP) playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: Customer Identifier,
-Customer Profile, Audience, Audience Member, and more.
+Bot or Claude Code and your agent builds it for you: Customer Profiles,
+Customer Identifiers, Audience Conditions, Audience Members, and more.
 
 Unify every customer signal into one resolved profile, then turn it into
 action. Your agent builds it as a module on
@@ -14,20 +14,20 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Customer Data Platform module. The common setup includes Customer
-profiles, Audiences, Data source connections, Customer event tracking,
-Audience activation, Identity matching, Field mapping, Calculated
-attributes, Sync history, Event forwarding, Choosing data from a source,
-Purchase history, Data transformations.
+profiles, Audiences, Data sources, Event collection, Audience activation,
+Identity resolution, Consent management, Field mappings, Calculated
+attributes, Privacy requests, Purchase history, Sync runs.
 
-Common setup entities: Customer Identifier, Customer Profile, Audience,
-Audience Member, Data Source, Customer Event, Event Type, Audience Sync,
-Destination, Matching Rule, Profile Merge, Field Mapping, Profile Attribute,
-Calculated Attribute, Calculated Attribute Value, Sync Run, Event Forwarding
-Rule, Source Dataset, Order, Order Line, Product, Transformation Rule.
+Common setup entities: Customer Profiles, Customer Identifiers, Audience
+Conditions, Audience Members, Audiences, Data Sources, Customer Events,
+Event Types, Audience Syncs, Destinations, Match Rules, Profile Merges,
+Consent Purposes, Consent Records, Field Mappings, Profile Attributes,
+Calculated Attribute Values, Calculated Attributes, Privacy Requests, Order
+Items, Orders, Products, Sync Runs.
 
-Also available in the questionnaire: Consent management, Campaign response
-tracking, Suppression list, Tracking plan, Customer journeys, Company
-profiles, Source records, Predictive scores.
+Also available in the questionnaire: Tracking plans, Profile attributes,
+Suppression list, Campaign responses, Company accounts, Transformation
+rules, Event forwarding, Customer journeys.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

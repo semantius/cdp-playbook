@@ -3,14 +3,14 @@ name: cdp-playbook
 description: >-
   Build a free Customer Data Platform (CDP) module on Semantius. Use for
   requests to build a CDP, customer profile, identity resolution or audience
-  segmentation system, in any wording. Typical entities: Customer Identifier,
-  Customer Profile, Audience, Audience Member, Data Source, Customer Event,
-  Event Type, Audience Sync, Destination, Matching Rule, Profile Merge, Field
-  Mapping, Profile Attribute, Calculated Attribute, Calculated Attribute
-  Value, Sync Run, Event Forwarding Rule, Source Dataset, Order, Order Line,
-  Product, Transformation Rule. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  segmentation system, in any wording. Typical entities: Customer Profiles,
+  Customer Identifiers, Audience Conditions, Audience Members, Audiences, Data
+  Sources, Customer Events, Event Types, Audience Syncs, Destinations, Match
+  Rules, Profile Merges, Consent Purposes, Consent Records, Field Mappings,
+  Profile Attributes, Calculated Attribute Values, Calculated Attributes,
+  Privacy Requests, Order Items, Orders, Products, Sync Runs. Agent-first
+  system of record: entities, relationships, roles, permissions, rules and
+  business logic, from a data model driven by metadata.
 ---
 
 # CDP Playbook
@@ -30,46 +30,47 @@ against the user's instance.
 
 **Core:**
 
-- Customer profiles. Entities: Customer Identifier, Customer Profile. Enums:
-  Identifier Type.
-- Audiences. Entities: Audience, Audience Member.
-- Data source connections. Entities: Data Source. Enums: Source Type.
-- Customer event tracking. Entities: Customer Event, Event Type, Data
-  Source.
-- Audience activation. Entities: Audience Sync, Destination, Audience,
-  Audience Member. Enums: Destination Type.
+- Customer profiles. Entities: Customer Profiles, Customer Identifiers.
+  Enums: Identifier Type, Lifecycle Stage.
+- Audiences. Entities: Audience Conditions, Audience Members, Audiences.
+  Enums: Audience Category.
+- Data sources. Entities: Data Sources. Enums: Source Type.
+- Event collection. Entities: Customer Events, Event Types, Data Sources.
+  Enums: Event Category.
+- Audience activation. Entities: Audience Syncs, Destinations, Audience
+  Members, Audiences. Enums: Destination Type.
+- Identity resolution. Entities: Match Rules, Profile Merges, Customer
+  Identifiers. Enums: Identifier Type.
 
 **Common:**
 
-- Identity matching. Entities: Matching Rule, Customer Identifier, Data
-  Source, Profile Merge. Enums: Identifier Type.
-- Field mapping. Entities: Field Mapping, Data Source, Profile Attribute.
-- Calculated attributes. Entities: Calculated Attribute, Calculated
-  Attribute Value, Customer Event, Event Type.
-- Sync history. Entities: Sync Run, Audience, Audience Sync, Data Source,
-  Destination.
-- Event forwarding. Entities: Event Forwarding Rule, Customer Event,
-  Destination, Event Type. Enums: Destination Type.
-- Choosing data from a source. Entities: Source Dataset, Data Source.
-- Purchase history. Entities: Order, Order Line, Product.
-- Data transformations. Entities: Transformation Rule, Data Source,
-  Destination.
+- Consent management. Entities: Consent Purposes, Consent Records. Enums:
+  Communication Channel.
+- Field mappings. Entities: Field Mappings, Data Sources, Destinations,
+  Profile Attributes.
+- Calculated attributes. Entities: Calculated Attribute Values, Calculated
+  Attributes, Customer Events, Event Types.
+- Privacy requests. Entities: Privacy Requests. Enums: Privacy Request Type.
+- Purchase history. Entities: Order Items, Orders, Products.
+- Sync runs. Entities: Sync Runs, Audience Syncs, Data Sources,
+  Destinations.
 
 **Also available:**
 
-- Consent management. Entities: Consent Purpose, Consent Record. Enums:
-  Communication Channel.
-- Campaign response tracking. Entities: Campaign, Customer Event, Event
-  Type.
-- Suppression list. Entities: Suppressed Identifier. Enums: Identifier Type,
+- Tracking plans. Entities: Event Properties, Tracking Plan Events, Tracking
+  Plans, Data Sources, Event Types. Enums: Event Category.
+- Profile attributes. Entities: Profile Attributes. Enums: Data Category,
+  Data Sensitivity.
+- Suppression list. Entities: Suppressions. Enums: Communication Channel,
   Suppression Reason.
-- Tracking plan. Entities: Event Property, Tracking Plan, Data Source, Event
-  Type, Tracking Plan Event. Enums: Event Category.
-- Customer journeys. Entities: Journey, Journey Enrollment, Journey Step,
-  Audience, Destination.
-- Company profiles. Entities: Company, Company Contact.
-- Source records. Entities: Data Source, Source Profile.
-- Predictive scores. Entities: Customer Score, Prediction Model.
+- Campaign responses. Entities: Campaign Responses, Campaigns. Enums:
+  Communication Channel, Response Type.
+- Company accounts. Entities: Companies, Company Contacts.
+- Transformation rules. Entities: Transformation Rules, Data Sources.
+- Event forwarding. Entities: Event Forwarding Rules, Data Sources,
+  Destinations, Event Types.
+- Customer journeys. Entities: Journey Participants, Journey Steps,
+  Journeys, Audiences, Destinations.
 
 **On request:**
 
@@ -78,42 +79,39 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Device tracking. Entities: Customer Device.
-- Website sessions. Entities: Customer Event, Event Type, Website Session.
-- Customer attribute catalog. Entities: Data Category, Profile Attribute.
-- Rules for conflicting values. Entities: Data Source, Profile Attribute,
-  Survivorship Rule.
-- Privacy requests. Entities: Privacy Request.
-- Website personalization. Entities: Audience, Audience Member,
-  Personalized Experience.
-- Consent rules per destination. Entities: Consent Purpose, Consent
-  Record, Destination, Destination Consent Rule.
-- Customer interests. Entities: Customer Interest, Interest Topic.
-- Data quality checks. Entities: Data Quality Issue, Data Quality Rule,
-  Data Source.
-- Product categories. Entities: Order, Order Line, Product, Product
-  Category.
-- Subscription topics. Entities: Subscription Topic, Topic Subscription.
-- Audience experiments. Entities: Audience, Audience Experiment, Audience
-  Member, Experiment Assignment, Experiment Group.
-- Audience templates. Entities: Audience, Audience Template.
-- Multiple brands. Entities: Audience, Brand, Consent Purpose, Consent
-  Record, Data Source.
-- Data retention rules. Entities: Data Category, Retention Rule.
-- Tracking plan violations. Entities: Customer Event, Data Source, Event
-  Property, Event Type, Tracking Plan, Tracking Plan Event, Tracking
-  Violation.
-- Data use rules. Entities: Data Category, Data Use Rule, Destination,
-  Profile Attribute.
-- Passing on privacy requests. Entities: Data Source, Destination, Privacy
-  Request, Privacy Request Task.
-- Audience approval. Entities: Audience, Audience Approval, Audience Sync,
-  Destination.
-- Audience priorities. Entities: Audience, Audience Member, Audience
-  Priority List, Audience Priority List Entry.
-- Duplicate review. Entities: Customer Identifier, Match Candidate,
-  Matching Rule, Profile Merge.
-- Households. Entities: Household, Household Member.
+- Communication preferences. Entities: Subscription Topics, Topic
+  Subscriptions.
+- Predictive scores. Entities: Prediction Models, Prediction Scores.
+- Data quality checks. Entities: Data Quality Issues, Data Quality Rules,
+  Data Sources.
+- Privacy request actions. Entities: Data Sources, Destinations, Privacy
+  Request Actions, Privacy Requests.
+- Data use policies. Entities: Consent Purposes, Data Use Policies,
+  Destinations, Profile Attributes.
+- Duplicate matches. Entities: Customer Identifiers, Duplicate Matches,
+  Match Rules, Profile Merges.
+- Retention rules. Entities: Profile Attributes, Retention Rules.
+- Source priority rules. Entities: Data Sources, Profile Attributes,
+  Source Priority Rules.
+- Warehouse queries. Entities: Data Sources, Warehouse Queries.
+- Audience experiments. Entities: Audience Members, Audiences, Experiment
+  Groups, Experiment Participants, Experiments.
+- Failed record handling. Entities: Data Sources, Destinations, Failed
+  Records, Sync Runs.
+- Labels. Entities: Labels.
+- Saved segments. Entities: Audiences, Saved Segment Conditions, Saved
+  Segments.
+- Audience requests. Entities: Audience Requests, Audiences.
+- Audience templates. Entities: Audience Templates, Audiences.
+- Brands. Entities: Audiences, Brands, Data Sources.
+- Frequency caps. Entities: Audiences, Destinations, Frequency Caps.
+- Privacy notices. Entities: Consent Purposes, Consent Records, Privacy
+  Notices.
+- Product recommendations. Entities: Product Recommendations, Products.
+- Audience priority lists. Entities: Audience Priority Lists, Audiences,
+  Priority List Entries.
+- Households. Entities: Household Members, Households.
+- Source records. Entities: Data Sources, Source Records.
 
 **Related domains:**
 
@@ -122,24 +120,76 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Marketing Automation (Brand, Campaign)
-- Advertising Management (Campaign)
-- Customer Relationship Management (Campaign, Company)
-- E-commerce and Order Management (Brand, Company, Order, Order Line,
-  Product, Product Category)
-- Customer Service (Brand, Company, Order, Order Line, Product)
-- Data Warehouse and Business Intelligence
+- Marketing automation (Brands, Campaigns, Companies)
+- Customer relationship management (Campaigns, Companies, Products)
+- Customer support (Brands, Companies, Order Items, Orders, Products)
+- E-commerce and order management (Brands, Order Items, Orders, Products)
+- Advertising management (Campaigns)
+- Data warehouse and business intelligence (Orders)
+- Cookie consent management
+- Product and web analytics
 - Website Personalization
-- Cookie Consent Management
-- Product and Web Analytics
 
 Similar products: Hightouch, Rokt mParticle, RudderStack, Twilio Segment,
-Klaviyo, Tealium, BlueConic, Lytics.
+BlueConic, Tealium, Bloomreach, Klaviyo.
 
 **Notes (modeling facts the build applies):**
 
-- Consent Record names the parent who gave the consent for a child under 13
-  (children's privacy law).
+- Privacy Requests records when a deletion was passed on to the service
+  providers and others who received the data (CCPA).
+- Profile Attributes records how long the data is kept (CCPA and children's
+  privacy law).
+- Consent Records records the parent who consented for a child under 13 and
+  how the parent was verified (children's privacy law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Scheduled import from business systems (Customer Profiles, Data
+  Sources): Load customer records from the CRM, shop or warehouse on a
+  schedule.
+- Audience delivery to marketing and ad tools (Audience Members, Audience
+  Syncs, Destinations): Send audience members and changes to email,
+  advertising and sales tools.
+- Automatic profile matching (Customer Identifiers, Customer Profiles,
+  Match Rules, Profile Merges): Compare incoming identifiers and join
+  profiles of the same person without anyone starting it.
+- Event collection from websites and apps (Customer Events, Data Sources):
+  Receive events from the organization's websites, apps and servers as they
+  happen.
+- Automatic audience refresh (Audience Members, Audiences): Recalculate
+  who belongs to each audience on a schedule or as new data arrives.
+- Data warehouse exchange (Customer Events, Customer Profiles): Copy
+  events and profiles to the data warehouse and read customer tables from
+  it.
+- Consent signal import (Consent Records): Take over the choices visitors
+  make in the consent banner and the browser opt-out signal.
+- Live event forwarding (Customer Events, Destinations): Pass collected
+  events on to other tools within seconds.
+- Scheduled trait calculation (Calculated Attribute Values): Work out
+  calculated traits again on a schedule from new events.
+- Prediction calculation (Prediction Models, Prediction Scores): Train
+  models on customer history and score every profile again on a schedule.
+- Deletion requests to connected tools (Destinations, Privacy Requests):
+  Pass a customer's deletion request on to the connected tools that hold the
+  data.
+- Live profile lookup (Audience Members, Customer Profiles): Give a
+  website or app the visitor's traits and audiences within a moment.
+- Automatic removal of old profiles (Customer Profiles, Retention Rules):
+  Delete profiles and events by itself once they reach the age set for them.
+- Profile enrichment from data providers (Customer Profiles): Add details
+  such as company size or interests to a profile from an outside data
+  provider.
+- Contact matching with a data provider (Customer Identifiers): Get more
+  identifiers for audience members from a data provider so that ad tools
+  recognize more of them.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -213,18 +263,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Device tracking, Website sessions, Customer attribute catalog, Rules for
-   conflicting values, Privacy requests and 17 more. Just ask if you want to
-   see the full list." This is information, not a question.
+   Communication preferences, Predictive scores, Data quality checks,
+   Privacy request actions, Data use policies and 17 more. Just ask if you
+   want to see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Identity matching, Field mapping,
-   Calculated attributes, Sync history, Event forwarding, Choosing data from
-   a source, Purchase history, Data transformations), and apply any feature
-   choices already named in the request. Also available features (Consent
-   management, Campaign response tracking, Suppression list, Tracking plan,
-   Customer journeys, Company profiles, Source records, Predictive scores)
-   are included only when the request or questionnaire chooses them.
+   core features and the common features (Consent management, Field
+   mappings, Calculated attributes, Privacy requests, Purchase history, Sync
+   runs), and apply any feature choices already named in the request. Also
+   available features (Tracking plans, Profile attributes, Suppression list,
+   Campaign responses, Company accounts, Transformation rules, Event
+   forwarding, Customer journeys) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -259,3 +309,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `cdp-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

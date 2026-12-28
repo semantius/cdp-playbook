@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Customer Data Platform";
 const MODULE_SLUG = "cdp";
-const KEY_ENTITIES: string[] = ["Customer Identifier","Customer Profile","Audience","Audience Member","Data Source","Customer Event","Event Type","Audience Sync","Destination","Matching Rule","Profile Merge","Field Mapping","Profile Attribute","Calculated Attribute","Calculated Attribute Value","Sync Run","Event Forwarding Rule","Source Dataset","Order","Order Line","Product","Transformation Rule","Consent Purpose","Consent Record","Campaign","Suppressed Identifier","Event Property","Tracking Plan","Tracking Plan Event","Journey","Journey Enrollment","Journey Step","Company","Company Contact","Source Profile","Customer Score","Prediction Model"];
+const KEY_ENTITIES: string[] = ["Customer Profiles","Customer Identifiers","Audience Conditions","Audience Members","Audiences","Data Sources","Customer Events","Event Types","Audience Syncs","Destinations","Match Rules","Profile Merges","Consent Purposes","Consent Records","Field Mappings","Profile Attributes","Calculated Attribute Values","Calculated Attributes","Privacy Requests","Order Items","Orders","Products","Sync Runs","Event Properties","Tracking Plan Events","Tracking Plans","Suppressions","Campaign Responses","Campaigns","Companies","Company Contacts","Transformation Rules","Event Forwarding Rules","Journey Participants","Journey Steps","Journeys"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
