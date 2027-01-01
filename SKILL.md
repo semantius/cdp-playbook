@@ -1,9 +1,9 @@
 ---
 name: cdp-playbook
 description: >-
-  Build a free Customer Data Platform (CDP) module on Semantius. Use for
-  requests to build a CDP, customer profile, identity resolution or audience
-  segmentation system, in any wording. Typical entities: Customer Profiles,
+  Build a free Customer Data Platform (CDP) module on Semantius. Also use for
+  requests to build customer profile, identity resolution or audience
+  segmentation systems, in any wording. Typical entities: Customer Profiles,
   Customer Identifiers, Audience Conditions, Audience Members, Audiences, Data
   Sources, Customer Events, Event Types, Audience Syncs, Destinations, Match
   Rules, Profile Merges, Consent Purposes, Consent Records, Field Mappings,
